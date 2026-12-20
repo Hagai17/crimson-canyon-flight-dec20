@@ -1,3 +1,11 @@
+// Crimson Canyon — Golden Hour Ring Run (best-flight-game entry, December 2026)
+// This entrypoint packages the finished biplane game for judging: it copies the
+// static game/ build and the screenshots/ cover set into the output directory
+// and writes the dossier.json that describes them to the judge.
+// The course being handed in flies three legs: Golden Canyon's river-gorge
+// rings at sunset, the Mesa Slalom gates in plateau crosswind at dusk, and a
+// starlit Night Approach that ends in a graded touchdown on the floodlit strip.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +29,9 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+const ENTRY_TITLE = 'Crimson Canyon — Golden Hour Ring Run';
+console.log(`Packaging ${ENTRY_TITLE} for the judge...`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
